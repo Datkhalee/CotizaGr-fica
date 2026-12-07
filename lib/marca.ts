@@ -21,4 +21,4 @@ export const PRECIO_PLAN_USD = Number(process.env.NEXT_PUBLIC_PRECIO_PLAN_USD ??
 export const precioPlanTexto = () =>
   PRECIO_PLAN_USD.toLocaleString(LOCALE, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-export const TEXTO_SOPORTE = "Soporte por WhatsApp de lunes a viernes, de 7h a 17h (hora de Brasilia)";
+export const TEXTO_SOPORTE = process.env.NEXT_PUBLIC_TEXTO_SOPORTE || "Soporte por WhatsApp de lunes a viernes";

@@ -39,6 +39,11 @@ export default async function Config({ searchParams }: { searchParams: { erro?: 
       <div className="space-y-4 p-4 lg:p-5">
         {searchParams.erro && <p className="rounded-lg border border-magenta/40 p-3 text-sm text-magenta" role="alert">{searchParams.erro}</p>}
         {searchParams.ok && <p className="rounded-lg border border-ciano/40 p-3 text-sm text-ciano">{searchParams.ok}</p>}
+        {!(emp.telefone ?? "").trim() && (
+          <p className="rounded-lg border border-ciano/40 bg-ciano/10 p-3 text-sm text-ink">
+            <b>Último paso:</b> completa los datos de tu empresa (nombre, WhatsApp, correo y dirección son obligatorios; el ID fiscal y el logo son opcionales) y pulsa <b>Guardar datos de la empresa</b>. Después se libera todo el sistema.
+          </p>
+        )}
         <section className="painel p-5">
           <h2 className="titulo mb-1">Tu empresa</h2>
           <p className="mb-4 text-xs text-mute">Estos datos, el logo y los colores aparecen en los PDF de cotización, orden de trabajo e informe.</p>
@@ -56,9 +61,9 @@ export default async function Config({ searchParams }: { searchParams: { erro?: 
             <form action={salvarEmpresa} className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div><label className="rotulo" htmlFor="emp-nome">Nombre de la empresa</label><input id="emp-nome" name="nome" required defaultValue={emp.nome} className="campo" /></div>
               <div><label className="rotulo" htmlFor="emp-cnpj">ID fiscal (RUC / NIT / RFC)</label><input id="emp-cnpj" name="cnpj" defaultValue={emp.cnpj ?? ""} className="campo" /></div>
-              <div><label className="rotulo" htmlFor="emp-tel">Teléfono / WhatsApp</label><input id="emp-tel" name="telefone" defaultValue={emp.telefone ?? ""} inputMode="tel" className="campo" /></div>
-              <div><label className="rotulo" htmlFor="emp-email">Correo electrónico</label><input id="emp-email" name="email" type="email" defaultValue={emp.email ?? ""} className="campo" /></div>
-              <div className="sm:col-span-2"><label className="rotulo" htmlFor="emp-end">Dirección</label><input id="emp-end" name="endereco" defaultValue={emp.endereco ?? ""} className="campo" /></div>
+              <div><label className="rotulo" htmlFor="emp-tel">Teléfono / WhatsApp</label><input id="emp-tel" name="telefone" required defaultValue={emp.telefone ?? ""} inputMode="tel" className="campo" placeholder="+57 300 123 4567" /></div>
+              <div><label className="rotulo" htmlFor="emp-email">Correo electrónico</label><input id="emp-email" name="email" type="email" required defaultValue={emp.email ?? ""} className="campo" /></div>
+              <div className="sm:col-span-2"><label className="rotulo" htmlFor="emp-end">Dirección</label><input id="emp-end" name="endereco" required defaultValue={emp.endereco ?? ""} className="campo" placeholder="Calle, ciudad y país" /></div>
               <div>
                 <label className="rotulo" htmlFor="emp-c1">Color principal de los PDF</label>
                 <input id="emp-c1" name="cor_primaria" type="color" defaultValue={emp.cor_primaria} className="h-10 w-full cursor-pointer rounded-lg border border-line bg-bg p-1" />

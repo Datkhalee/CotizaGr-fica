@@ -285,7 +285,7 @@ export default async function LandingPage() {
           <h2 className="text-center font-display text-3xl font-bold">Empieza en minutos</h2>
           <div className="mt-10 grid gap-4 md:grid-cols-3">
             {[
-              ["1", "Crea tu cuenta", "Registro rápido, sin tarjeta. Pon el logo y los colores de tu imprenta."],
+              ["1", "Crea tu cuenta", "Registro rápido y activas tu suscripción. Pon el logo y los colores de tu imprenta."],
               ["2", "Registra tus productos", "Como los cobras: por unidad, millar, m², metro o servicio."],
               ["3", "Emite tu primera cotización", "Elige el cliente y los ítems y envía el PDF. ¿Aprobó? Se vuelve orden de trabajo."],
             ].map(([n, t, d]) => (
@@ -319,7 +319,7 @@ export default async function LandingPage() {
             ))}
           </ul>
           <Link href="/cadastro" className="botao mt-7 w-full py-3 text-base">Empezar ahora</Link>
-          <p className="mt-3 text-center text-xs text-mute">Sin tarjeta de crédito para empezar</p>
+          <p className="mt-3 text-center text-xs text-mute">Pago seguro en dólares · Sin cobro automático</p>
         </div>
       </section>
 

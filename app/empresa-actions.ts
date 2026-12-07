@@ -1,5 +1,6 @@
 "use server";
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { db } from "@/lib/supabase";
 import { getEmpresa } from "@/lib/empresa";
 import { lerNumero } from "@/lib/format";
@@ -21,11 +22,25 @@ export async function salvarEmpresa(fd: FormData) {
   const e = await getEmpresa();
   const prim = String(fd.get("cor_primaria") ?? "");
   const sec = String(fd.get("cor_secundaria") ?? "");
+  // Teléfono / WhatsApp obligatorio (con código de país): es lo que libera el sistema la primera vez
+  const tel = txt(fd.get("telefone"));
+  const digitos = (tel ?? "").replace(/\D/g, "");
+  if (digitos.length < 8 || digitos.length > 15) {
+    redirect(`/config?erro=${encodeURIComponent("Indica el WhatsApp de la empresa con código de país, por ejemplo +57 300 123 4567.")}`);
+  }
+  // Datos mínimos de la empresa (aparecen en cotizaciones y órdenes en PDF)
+  const nomeEmp = txt(fd.get("nome"));
+  const emailEmp = txt(fd.get("email"));
+  const enderecoEmp = txt(fd.get("endereco"));
+  if (!nomeEmp) redirect(`/config?erro=${encodeURIComponent("Indica el nombre de la empresa.")}`);
+  if (!emailEmp || !/^\S+@\S+\.\S+$/.test(emailEmp)) redirect(`/config?erro=${encodeURIComponent("Indica un correo electrónico válido de la empresa.")}`);
+  if (!enderecoEmp) redirect(`/config?erro=${encodeURIComponent("Indica la dirección de la empresa (ciudad y país como mínimo).")}`);
+  const primeiraVez = !(e.telefone ?? "").trim();
   await run(
     db().from("empresas").update({
       nome: txt(fd.get("nome")) ?? e.nome,
       cnpj: txt(fd.get("cnpj")),
-      telefone: txt(fd.get("telefone")),
+      telefone: tel,
       email: txt(fd.get("email")),
       endereco: txt(fd.get("endereco")),
       cor_primaria: HEX.test(prim) ? prim : e.cor_primaria,
@@ -33,6 +48,8 @@ export async function salvarEmpresa(fd: FormData) {
     }).eq("id", e.id)
   );
   revalidatePath("/", "layout");
+  // Primera configuración completada: se libera el sistema y entra al panel
+  if (primeiraVez) redirect("/");
 }
 
 /* ---------- Logo (PNG/JPG até 2 MB; confere o conteúdo real do arquivo) ---------- */

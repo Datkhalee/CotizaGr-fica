@@ -5,7 +5,7 @@ import { db } from "./supabase";
 export type Contexto = {
   papel: "dono" | "equipe" | null;
   liberado: boolean | null;
-  ativado: boolean | null; // já usa o sistema (criou OS/orçamento, paga ou tem acesso livre)
+  ativado: boolean | null; // já concluiu a configuração obrigatória (/config: telefone da empresa)
 };
 
 /** Papel, acesso e "ativação" do usuário logado, numa chamada só ao banco. */
