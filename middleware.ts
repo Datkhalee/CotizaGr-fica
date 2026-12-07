@@ -60,12 +60,12 @@ export async function middleware(req: NextRequest) {
     if (papel === "equipe" && !path.startsWith("/producao") && !path.startsWith("/assinatura")) return ir("/producao");
     // Sem teste ativo nem pagamento → só a tela de assinatura
     if (liberado === false && !path.startsWith("/assinatura")) return ir("/assinatura");
-    // Dono que ainda não criou nada: só passo a passo, pagamento, logout e o PDF do 1º orçamento
+    // Dono que ainda não configurou a empresa: primeiro (e obrigatório) vai para /config
     if (PRIMEIROS_PASSOS_OBRIGATORIOS && papel === "dono" && ativado === false) {
       const livre =
-        path.startsWith("/comecar") || path.startsWith("/assinatura") || path.startsWith("/onboarding") ||
+        path.startsWith("/config") || path.startsWith("/assinatura") || path.startsWith("/onboarding") ||
         /^\/orcamentos\/[^/]+\/pdf$/.test(path);
-      if (!livre) return ir("/comecar");
+      if (!livre) return ir("/config");
     }
   }
   return res;
