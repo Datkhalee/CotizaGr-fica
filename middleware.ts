@@ -26,7 +26,7 @@ export async function middleware(req: NextRequest) {
   const livre = path === "/convite" || path.startsWith("/convite/"); // convite funciona logado ou não
 
   if (livre) return res;
-  if (path === "/lp") return res; // landing de ventas: pública, con sesión o sin ella
+  if (path === "/lp" || path === "/gracias") return res; // páginas públicas (landing y agradecimiento post-compra) // landing de ventas: pública, con sesión o sin ella
   // visitante sem login no endereço principal vê a landing (a URL continua "/")
   if (!user && path === "/") return NextResponse.rewrite(new URL("/lp", req.url));
   if (!user && !publica) {

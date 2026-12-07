@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 
 // Pixel LATAM (separado del Pixel de Brasil). Se puede cambiar con NEXT_PUBLIC_META_PIXEL_ID.
-export const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "2187028328728022";
+export const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || "2187028328728022";
 // true = só carrega o Pixel depois que o visitante aceitar os cookies (consentimiento previo)
 const EXIGIR_CONSENTIMENTO = true;
 
