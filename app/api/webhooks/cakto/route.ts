@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import crypto from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import { registrarPagamento, registrarEstorno } from "@/lib/assinatura-pagamento";
+import { enviarCompraMeta } from "@/lib/meta-capi";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -73,6 +74,16 @@ export async function POST(req: Request) {
 
       if (LIBERAN.has(evento) && (evento !== "purchase_approved" || item.status === "paid")) {
         await registrarPagamento(supabase, { email }, String(item.id), item.paidAt);
+        // Compra aprobada de verdad → avisa a Meta (opcional; solo si existe META_CAPI_TOKEN)
+        if (evento === "purchase_approved") {
+          await enviarCompraMeta({
+            email,
+            eventId: String(item.id),
+            valor: Number(item.amount ?? item.baseAmount ?? 0) || 0,
+            moneda: item.currency,
+            paidAt: item.paidAt,
+          });
+        }
       } else if (REVERSAN.has(evento)) {
         await registrarEstorno(supabase, { email }, String(item.id));
       }
