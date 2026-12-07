@@ -2,7 +2,7 @@
  * Configuración de la versión LATAM (en español). Todo lo que cambia por marca o por país está aquí
  * o en variables de entorno, para no tener que tocar el resto del código.
  */
-export const MARCA = process.env.NEXT_PUBLIC_MARCA ?? "Erius";
+export const MARCA = process.env.NEXT_PUBLIC_MARCA ?? "CotizaGráfica";
 
 /** WhatsApp de soporte: solo números, con código de país. */
 export const SOPORTE_WHATSAPP = process.env.NEXT_PUBLIC_SOPORTE_WHATSAPP ?? "5519990013719";

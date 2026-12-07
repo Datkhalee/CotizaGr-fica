@@ -1,5 +1,5 @@
 -- =========================================================
--- Erius (LATAM) — schema multi-tenant en español (empieza VACÍO, sin datos)
+-- CotizaGráfica (LATAM) — schema multi-tenant en español (empieza VACÍO, sin datos)
 -- Ejecútalo completo en Supabase > SQL Editor, en un proyecto NUEVO (no el del Brasil).
 -- Isolamento: cada tabela tem empresa_id + RLS por usuário logado.
 -- =========================================================
